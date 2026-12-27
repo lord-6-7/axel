@@ -1,0 +1,76 @@
+# -*- coding: utf-8 -*-
+# Site-level copy. Every text value is (english, arabic).
+
+SITE = {
+    "name": "AXEL",
+    "team": "FLASH Team",
+    "github": "lord-6-7",
+    "repo_url": "https://github.com/lord-6-7",
+    "channel": "https://whatsapp.com/channel/0029VbDYmJX23n3dX6v7Ce3i",
+    "year": "2026",
+    "title_en": "AXEL — Apps, bots & worlds",
+    "title_ar": "أكسل — تطبيقات، بوتات وعوالم",
+    "desc_en": "Axel, independent developer in Egypt. Android apps in Kotlin, WhatsApp and Telegram bots in Node, websites and Minecraft Bedrock add-ons. Signed FLASH Team.",
+    "desc_ar": "أكسل، مطوّر مستقل في مصر. تطبيقات أندرويد بـ Kotlin، بوتات واتساب وتيلجرام بـ Node، مواقع، وإضافات ماين كرافت بيدروك. باسم FLASH Team.",
+}
+
+NAV = [
+    ("index.html", "Home", "الرئيسية"),
+    ("work.html", "Work", "الشغل"),
+    ("android.html", "Apps", "التطبيقات"),
+    ("bots.html", "Bots", "البوتات"),
+    ("minecraft.html", "Minecraft", "ماين كرافت"),
+    ("web.html", "Web", "المواقع"),
+    ("about.html", "About", "عني"),
+]
+
+FOOT_LINKS = [
+    ("work.html", "All work", "كل الشغل"),
+    ("android.html", "Android apps", "تطبيقات أندرويد"),
+    ("bots.html", "Bots", "البوتات"),
+    ("minecraft.html", "Minecraft add-ons", "إضافات ماين كرافت"),
+    ("web.html", "Websites", "المواقع"),
+    ("uses.html", "The kit", "العدة"),
+    ("about.html", "About", "عني"),
+    ("contact.html", "Contact", "كلمني"),
+    ("colophon.html", "Colophon", "كولوفون"),
+]
+
+CATS = [
+    dict(slug="android", num="01", en="Android apps", ar="تطبيقات أندرويد",
+         short_en="Kotlin, Java and Compose. Signed APKs, built on the phone or in the cloud.",
+         short_ar="Kotlin وJava وCompose. ملفات APK موقّعة، مبنية على الموبايل أو على السحابة.",
+         lede_en="Eight apps, all native. No WebView wrappers, no templates — every screen written in Kotlin or Java and shipped as a signed APK that installs over the previous version.",
+         lede_ar="ثمانية تطبيقات، كلها نيتف. مفيش تغليف WebView ولا قوالب — كل شاشة مكتوبة بـ Kotlin أو Java وبتنزل كـ APK موقّع بيركب فوق النسخة القديمة.",
+         facts=[("Platform", "المنصة", "Android 8+", "أندرويد ٨+"),
+                ("Languages", "اللغات", "Kotlin · Java", "Kotlin · Java"),
+                ("Builds", "البناء", "Gradle · GitHub Actions", "Gradle · GitHub Actions"),
+                ("Signed", "التوقيع", "Same key, every update", "نفس المفتاح في كل تحديث")]),
+    dict(slug="bots", num="02", en="Bots", ar="البوتات",
+         short_en="WhatsApp, Telegram and Node services. Plugins, admin tools, downloads.",
+         short_ar="واتساب وتيلجرام وخدمات Node. إضافات، أدوات إدارة، وتحميل.",
+         lede_en="Four WhatsApp bots in production, a Telegram line, and the Node services underneath them: connection libraries, plugin loaders, admin panels and downloaders that do not lean on someone else's API.",
+         lede_ar="أربع بوتات واتساب شغالة، وخط تيلجرام، وخدمات Node تحتها: مكتبات اتصال، محمّلات إضافات، لوحات إدارة، وأدوات تحميل من غير API حد تاني.",
+         facts=[("Runtime", "البيئة", "Node 20+", "Node 20+"),
+                ("WhatsApp", "واتساب", "Baileys v7 · WIRE", "Baileys v7 · WIRE"),
+                ("Commands", "الأوامر", "405+ in lord-bot", "أكتر من ٤٠٥ في lord-bot"),
+                ("Hosting", "الاستضافة", "Panel + PM2", "لوحة + PM2")]),
+    dict(slug="minecraft", num="03", en="Minecraft add-ons", ar="إضافات ماين كرافت",
+         short_en="25+ Bedrock add-ons: dimensions, guardians, dragons, tools, textures.",
+         short_ar="أكتر من ٢٥ إضافة بيدروك: أبعاد، حرّاس، تنانين، أدوات، تكستشرات.",
+         lede_en="The biggest body of work: Bedrock behaviour and resource packs, each shipped as its own .mcaddon with its own icon, namespace and UUIDs so nothing clashes. Dimensions, custom entities, scripted tools, UI menus and texture packs.",
+         lede_ar="أكبر جزء من الشغل: باكجات سلوك وموارد لبيدروك، كل واحدة بتنزل كـ .mcaddon لوحدها بأيقونتها وnamespace ومعرّفاتها عشان مفيش تعارض. أبعاد، كائنات مخصوصة، أدوات بالسكربت، قوائم UI، وتكستشرات.",
+         facts=[("Edition", "النسخة", "Bedrock 1.26", "بيدروك ١.٢٦"),
+                ("Format", "الصيغة", ".mcaddon · .mcpack", ".mcaddon · .mcpack"),
+                ("Scripts", "السكربت", "@minecraft/server 2.x", "@minecraft/server 2.x"),
+                ("Shipped", "المنزل", "25+ add-ons", "أكتر من ٢٥ إضافة")]),
+    dict(slug="web", num="04", en="Websites", ar="المواقع",
+         short_en="Hand-written HTML, CSS and JS. No frameworks, no CDN.",
+         short_ar="HTML وCSS وJS مكتوبة بالإيد. مفيش فريموورك ولا CDN.",
+         lede_en="Pages built by hand: Arabic-first layouts, real RTL, self-hosted fonts and no framework to update. This site is one of them.",
+         lede_ar="صفحات مبنية بالإيد: تصميم عربي أول، RTL حقيقي، خطوط مستضافة عندي، ومفيش فريموورك محتاج تحديث. الموقع ده واحد منها.",
+         facts=[("Stack", "الستاك", "HTML · CSS · JS", "HTML · CSS · JS"),
+                ("Hosting", "الاستضافة", "GitHub Pages", "GitHub Pages"),
+                ("Weight", "الحجم", "No framework", "بدون فريموورك"),
+                ("Type", "الخطوط", "Self-hosted", "مستضافة محلياً")]),
+]
