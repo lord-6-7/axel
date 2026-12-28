@@ -63,7 +63,10 @@
         horiz = Math.abs(dx) > Math.abs(dy) * SLOPE;
         if (!horiz) tracking = false;   /* it is a scroll: hands off */
       }
-    }, { passive: true });
+      /* horizontal: claim the gesture so the browser does not treat a
+         rightward swipe as its own back navigation */
+      if (horiz && e.cancelable) e.preventDefault();
+    }, { passive: false });
 
     window.addEventListener('touchend', function (e) {
       if (!tracking) return;

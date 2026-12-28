@@ -187,3 +187,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 /* hero fills the screen above the tab bar, not under it ------ */
 .hero{min-height:calc(100svh - 76px)}
 @media (min-width:820px){.hero{min-height:calc(100svh - 96px)}}
+
+/* keep Chrome's own swipe-back gesture out of the way, so a rightward
+   swipe on a tab page moves to the next tab instead of going back ---- */
+html,body{overscroll-behavior-x:none}
