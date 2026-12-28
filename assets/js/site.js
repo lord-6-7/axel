@@ -2,6 +2,16 @@
 (function () {
   var root = document.documentElement;
 
+  /* ---------- WhatsApp link: change the number HERE only ----------
+     The hero button, the four package buttons and the contact link all
+     read this one constant. */
+  var WA_URL = 'https://wa.me/TX0.0?s=t';
+  document.querySelectorAll('[data-wa]').forEach(function (a) {
+    a.setAttribute('href', WA_URL);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+
   function setTheme(t) {
     root.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]');
