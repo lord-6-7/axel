@@ -7,12 +7,13 @@
 <meta name="description" content="استضافة بوتات واتساب وتيليجرام ومشاريع Node.js وPython على سيرفرات سريعة ومستقرة، باشتراك شهري ودعم فني مستمر.">
 <meta name="theme-color" content="#f6f5f2">
 <meta property="og:title" content="أكسل — استضافة بوتات ومشاريع">
-<meta property="og:description" content="استضافة بوتات واتساب وتيليجرام ومشاريع Node.js وPython. أربع باقات، اشتراك شهري، دعم فني مستمر.">
+<meta property="og:description" content="استضافة بوتات واتساب وتيليجرام ومشاريع Node.js وPython على سيرفرات سريعة ومستقرة، باشتراك شهري ودعم فني مستمر.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/hosting.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <a href="#main" class="sr-only">تخطَّ إلى المحتوى</a>
@@ -20,7 +21,7 @@
 
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#top" class="brand" aria-label="أكسل — الرئيسية">
+    <a href="index.html" class="brand" aria-label="أكسل — الرئيسية">
       <img src="assets/img/mark-ax.svg" alt="" width="22" height="22">
       <span>
         <span class="brand-name">Axel</span>
@@ -28,9 +29,11 @@
       </span>
     </a>
     <nav class="nav-links" aria-label="التنقل">
-      <a href="#packages">الباقات</a>
-      <a href="#services">خدمات جانبية</a>
-      <a href="#contact">التواصل</a>
+      <a href="index.html" class="on" aria-current="page">الرئيسية</a>
+      <a href="index.html#packages">الباقات</a>
+      <a href="services.html">الخدمات</a>
+      <a href="faq.html">الأسئلة</a>
+      <a href="contact.html">التواصل</a>
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل الوضع الليلي">
@@ -43,12 +46,13 @@
 </header>
 
 <div class="menu" id="menu">
-  <a href="#packages">الباقات <i>01</i></a>
-  <a href="#services">خدمات جانبية <i>02</i></a>
-  <a href="#contact">التواصل <i>03</i></a>
+  <a href="index.html" class="on">الرئيسية <i>01</i></a>
+  <a href="index.html#packages">الباقات <i>02</i></a>
+  <a href="services.html">الخدمات <i>03</i></a>
+  <a href="faq.html">الأسئلة <i>04</i></a>
+  <a href="contact.html">التواصل <i>05</i></a>
   <div class="menu-foot"><span>اشتراك شهري</span><span>دعم فني مستمر</span></div>
 </div>
-
 <main id="main">
 <section class="hero" id="top">
   <div class="wrap">
@@ -164,53 +168,10 @@
         <li>Python</li>
       </ul>
     </div>
-  </div>
-</section>
 
-<section class="sec" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">٠٢ — خدمات جانبية</div>
-        <h2>محتاج حاجة <em>غير الاستضافة؟</em></h2>
-      </div>
-      <p class="sec-note">ابني معاك الحاجة من الأول، أو ظبّط اللي عندك.</p>
-    </div>
-    <div class="svc">
-      <div class="svc-row reveal">
-        <span class="svc-num">01</span>
-        <span class="svc-name">بناء APK</span>
-        <span class="svc-desc">تطبيق أندرويد نيتف، متبني على مقاسك، موقّع وجاهز للتركيب على الموبايل على طول.</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">02</span>
-        <span class="svc-name">بناء بوتات بايثون ونود</span>
-        <span class="svc-desc">بوت على واتساب أو تيليجرام بأوامرك وإضافاتك، مع إدارة ومتابعة بعد التسليم.</span>
-      </div>
-      <div class="svc-row reveal">
-        <span class="svc-num">03</span>
-        <span class="svc-name">بناء مواقع ويب للعمل</span>
-        <span class="svc-desc">موقع عربي سريع، من اليمين للشمال، ومن غير فريموورك محتاج تحديث كل شوية.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">٠٣ — التواصل</div>
-      <h2>اطلب باقتك <em>على واتساب.</em></h2>
-    </div>
-    <div class="contact-links">
-      <a class="contact-link" data-wa>
-        <span class="k">واتساب</span>
-        <span class="v">كلّمنا على واتساب <span class="arw">→</span></span>
-      </a>
-      <a class="contact-link" href="#packages">
-        <span class="k">الباقات</span>
-        <span class="v">راجع الباقات تاني <span class="arw">→</span></span>
-      </a>
+    <div class="next-links reveal">
+      <a href="services.html">خدمات جانبية: APK، بوتات، مواقع <span class="arw">→</span></a>
+      <a href="faq.html">أسئلة عن الاستضافة <span class="arw">→</span></a>
     </div>
   </div>
 </section>
