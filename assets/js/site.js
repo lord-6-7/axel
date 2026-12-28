@@ -41,21 +41,42 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  var burger = document.getElementById('burger');
-  var menu = document.getElementById('menu');
-  function closeMenu() {
-    if (!menu) return;
-    menu.classList.remove('open');
-    if (burger) burger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  if (burger && menu) {
-    burger.addEventListener('click', function () {
-      var open = menu.classList.toggle('open');
-      burger.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  /* ---------- tab bar swipe: horizontal changes page, vertical scrolls ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbar .tab'));
+  var curIndex = tabs.findIndex(function (t) { return t.classList.contains('on'); });
+  if (tabs.length && curIndex > -1) {
+    var sx = 0, sy = 0, tracking = false, horiz = false;
+    var MIN = 64;      /* px of travel before a swipe counts */
+    var SLOPE = 1.4;   /* horizontal must beat vertical by this factor */
+
+    window.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      tracking = true; horiz = false;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+      if (!tracking || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+      if (!horiz) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        horiz = Math.abs(dx) > Math.abs(dy) * SLOPE;
+        if (!horiz) tracking = false;   /* it is a scroll: hands off */
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) < MIN) return;
+      if (Math.abs(dx) < Math.abs(dy) * SLOPE) return;
+      /* RTL: swiping right brings in the page that sits to the left = next tab */
+      var next = dx > 0 ? curIndex + 1 : curIndex - 1;
+      if (next < 0 || next >= tabs.length) return;
+      location.href = tabs[next].getAttribute('href');
+    }, { passive: true });
   }
 
   var items = document.querySelectorAll('.reveal');
